@@ -1,5 +1,5 @@
 // The Final Radar — Service Worker
-const CACHE = 'tfr-weather-v10';
+const CACHE = 'tfr-weather-v11';
 const SCOPE = self.registration.scope;
 const STATIC = [
   SCOPE,
