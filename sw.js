@@ -1,5 +1,5 @@
 // The Final Radar — Service Worker
-const CACHE = 'tfr-weather-v11';
+const CACHE = 'tfr-weather-v12';
 const SCOPE = self.registration.scope;
 const STATIC = [
   SCOPE,
@@ -10,7 +10,12 @@ self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE).then((c) => c.addAll(STATIC))
   );
-  self.skipWaiting();
+});
+
+self.addEventListener('message', (e) => {
+  if (e.data?.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('activate', (e) => {
